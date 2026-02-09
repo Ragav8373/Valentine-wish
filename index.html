@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Be My Valentine 💖</title>
+<style>
+body {
+  margin:0;
+  padding:0;
+  overflow:hidden;
+  height:100vh;
+  display:flex;
+  flex-direction:column;
+  justify-content:center;
+  align-items:center;
+  background: pink;
+  font-family: 'Comic Sans MS', cursive, sans-serif;
+  position: relative;
+  transition: background 0.5s ease;
+}
+h1 {
+  color: red;
+  margin-bottom: 50px;
+  text-align: center;
+}
+.button-container {
+  position: relative;
+  width: 400px;
+  height: 200px;
+}
+button {
+  padding: 15px 30px;
+  font-size: 1.5rem;
+  border: none;
+  border-radius: 10px;
+  cursor: pointer;
+  position: absolute;
+  transition: all 0.3s ease;
+}
+#yes {
+  background: #ff4d6d;
+  color: white;
+  left: 50px;
+  top: 80px;
+  z-index:10;
+}
+#no {
+  background: #ffd700;
+  color: black;
+  left: 250px;
+  top: 80px;
+}
+.heart, .confetti, .popup-text {
+  position: absolute;
+  pointer-events: none;
+}
+.heart {
+  color: red;
+  font-size: 20px;
+  animation: floatUp 3s ease-out forwards;
+}
+.popup-text {
+  font-size: 3rem;
+  font-weight: bold;
+  color: #ff4d6d;
+  opacity: 0;
+  transform: scale(0.5);
+  animation: popup 1s forwards;
+  text-align:center;
+  width:100%;
+}
+@keyframes floatUp {
+  0% { transform: translateY(0) scale(1); opacity:1; }
+  100% { transform: translateY(-300px) scale(1.5); opacity:0; }
+}
+.confetti {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  opacity: 0.9;
+  animation: confettiFall 3s linear forwards;
+}
+@keyframes confettiFall {
+  0% { transform: translateY(0) rotate(0deg); opacity:1; }
+  100% { transform: translateY(110vh) rotate(360deg); opacity:0; }
+}
+@keyframes popup {
+  0% { opacity:0; transform: scale(0.5); }
+  50% { opacity:1; transform: scale(1.2); }
+  100% { opacity:0; transform: scale(1); }
+}
+</style>
+</head>
+<body>
+<h1>Will you be my Valentine? 💖</h1>
+<div class="button-container">
+  <button id="yes">Yes</button>
+  <button id="no">No</button>
+</div>
+
+<script>
+const noBtn = document.getElementById('no');
+const container = document.querySelector('.button-container');
+const messages = ["Oops! Try again 😏","Haha, can't click me! 😂","Nope! Keep trying 😘","I'm too fast for you! 💨","Catch me if you can! 💖"];
+let msgIndex = 0;
+
+// No button runs away
+function moveNoButton() {
+  const containerRect = container.getBoundingClientRect();
+  const btnRect = noBtn.getBoundingClientRect();
+  const maxX = containerRect.width - btnRect.width;
+  const maxY = containerRect.height - btnRect.height;
+  const randomX = Math.random() * maxX;
+  const randomY = Math.random() * maxY;
+  noBtn.style.left = randomX + 'px';
+  noBtn.style.top = randomY + 'px';
+  showMessage();
+}
+function showMessage() {
+  const msg = document.createElement('div');
+  msg.textContent = messages[msgIndex];
+  msg.style.position = 'absolute';
+  msg.style.left = (parseFloat(noBtn.style.left) + 50) + 'px';
+  msg.style.top = (parseFloat(noBtn.style.top) - 30) + 'px';
+  msg.style.background = 'white';
+  msg.style.color = 'red';
+  msg.style.padding = '5px 10px';
+  msg.style.borderRadius = '5px';
+  msg.style.fontSize = '1rem';
+  msg.style.zIndex = '100';
+  document.body.appendChild(msg);
+  setTimeout(()=>msg.remove(),1500);
+  msgIndex = (msgIndex+1) % messages.length;
+}
+noBtn.addEventListener('mouseover', moveNoButton);
+setInterval(moveNoButton, 1500);
+
+// Hearts following mouse
+document.body.addEventListener('mousemove', (e)=>{
+  const heart = document.createElement('div');
+  heart.classList.add('heart');
+  heart.innerHTML = '💖';
+  heart.style.left = (e.clientX + (Math.random()*30-15)) + 'px';
+  heart.style.top = (e.clientY + (Math.random()*30-15)) + 'px';
+  heart.style.fontSize = (15 + Math.random()*20) + 'px';
+  document.body.appendChild(heart);
+  setTimeout(()=>heart.remove(),3000);
+});
+
+// Heart + confetti functions
+function spawnHearts(count){
+  for(let i=0;i<count;i++){
+    const heart = document.createElement('div');
+    heart.classList.add('heart');
+    heart.innerHTML = '💖';
+    heart.style.left = Math.random()*window.innerWidth + 'px';
+    heart.style.top = Math.random()*window.innerHeight + 'px';
+    heart.style.fontSize = (10 + Math.random()*20) + 'px';
+    document.body.appendChild(heart);
+    setTimeout(()=>heart.remove(),3000);
+  }
+}
+function spawnConfetti(count){
+  const colors = ['#f2d74e','#95c3de','#ff9a91','#a4ffc4','#ffffff'];
+  for(let i=0;i<count;i++){
+    const confetti = document.createElement('div');
+    confetti.classList.add('confetti');
+    confetti.style.background = colors[Math.floor(Math.random()*colors.length)];
+    confetti.style.left = Math.random()*window.innerWidth + 'px';
+    confetti.style.top = Math.random()*window.innerHeight + 'px';
+    confetti.style.width = (5 + Math.random()*8) + 'px';
+    confetti.style.height = (5 + Math.random()*8) + 'px';
+    confetti.style.animationDuration = (2 + Math.random()*2) + 's';
+    document.body.appendChild(confetti);
+    setTimeout(()=>confetti.remove(),3000);
+  }
+}
+
+// Yes button explosion
+document.getElementById('yes').addEventListener('click', () => {
+  spawnHearts(50);
+  spawnConfetti(150);
+  createPopupText("I ❤️ YOU 💖");
+  flashBackground();
+});
+
+// Popup text
+function createPopupText(text){
+  const popup = document.createElement('div');
+  popup.classList.add('popup-text');
+  popup.textContent = text;
+  document.body.appendChild(popup);
+  setTimeout(()=>popup.remove(),2000);
+}
+
+// Background flash
+function flashBackground(){
+  let i = 0;
+  const colors = ['#ffc0cb','#ff99aa','#ff4d6d','#ff6699','#ffb3c6'];
+  const interval = setInterval(()=>{
+    document.body.style.background = colors[i%colors.length];
+    i++;
+    if(i>10) clearInterval(interval);
+  },150);
+}
+
+// Continuous confetti rain
+setInterval(()=>spawnConfetti(5),300);
+</script>
+</body>
+</html>
